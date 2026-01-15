@@ -1,76 +1,94 @@
-import { useEffect, useState } from "react";
-import { assets } from "../assets/assets"; // Fixed: changed to named import
+import React, { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { assets } from '../assets/assets'
 
 const Hero = () => {
   const slides = [
     {
       image: assets.hero_img,
-      badge: "OUR BESTSELLERS",
-      title: "Latest Arrivals",
-      cta: "SHOP NOW"
+      eyebrow: 'Premium Corporate Gifting',
+      title: 'Gift With Intent',
+      description: 'Curated merchandise and luxury gifting experiences that elevate brand presence.',
+      cta: 'Explore Collection',
     },
     {
       image: assets.hero_img2,
-      badge: "TRENDING NOW",
-      title: "College Essentials",
-      cta: "EXPLORE MORE"
+      eyebrow: 'Corporate Essentials',
+      title: 'Modern Work Kits',
+      description: 'Refined gift sets designed for teams, events, and executive moments.',
+      cta: 'Shop Essentials',
     },
     {
       image: assets.hero_img3,
-      badge: "NEW COLLECTION",
-      title: "Premium Quality",
-      cta: "DISCOVER NOW"
-    }
-  ];
+      eyebrow: 'Limited Drop',
+      title: 'Signature Editions',
+      description: 'Premium materials, minimalist detailing, and memorable unboxing.',
+      cta: 'Discover Now',
+    },
+  ]
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0)
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prev) =>
-        prev === slides.length - 1 ? 0 : prev + 1
-      );
-    }, 4000); // 2 seconds
+      setCurrentIndex((prev) => (prev + 1) % slides.length)
+    }, 6000)
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearInterval(interval)
+  }, [])
+
+  const activeSlide = slides[currentIndex]
 
   return (
-    <div className='w-full flex flex-col sm:flex-row border border-gray-400 rounded-2xl overflow-hidden shadow-lg '>
-      
-      {/* Hero Left Section - Text */}
-      <div className='w-full sm:w-[35%] flex items-center justify-center py-6 sm:py-0'> 
-        <div className='text-[#414141] px-8'> 
-          <div className='flex items-center gap-2'>
-            <p className='w-8 md:w-11 h-[2px] bg-[#414141]'></p>
-            <p className='font-medium text-sm md:text-base transition-all duration-700'>
-              {slides[currentIndex].badge}
-            </p>
-          </div>
+    <section className="full-bleed relative overflow-hidden bg-brand-black text-brand-white">
+      <div className="absolute inset-0">
+        <img
+          src={activeSlide.image}
+          alt={activeSlide.title}
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/45" />
+      </div>
 
-          <h1 className='prata-regular text-3xl sm:py-3 lg:text-5xl leading-relaxed transition-all duration-700'>
-            {slides[currentIndex].title}
-          </h1>
-
-          <div className='flex items-center gap-2'>
-            <p className='font-semibold text-sm md:text-base transition-all duration-700'>
-              {slides[currentIndex].cta}
-            </p>
-            <p className='w-8 md:w-11 h-[2px] bg-[#414141]'></p>
+      <div className="relative min-h-[75vh] lg:min-h-[calc(100vh-108px)] flex items-end">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 w-full pb-12 sm:pb-16">
+          <p className="text-caption text-white/70">{activeSlide.eyebrow}</p>
+          <h1 className="text-hero-display mt-4 max-w-3xl">{activeSlide.title}</h1>
+          <p className="mt-6 max-w-xl text-base sm:text-lg text-white/80">
+            {activeSlide.description}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              to="/collection"
+              className="bg-accent text-brand-black px-6 py-3 text-button hover:bg-accent-hover transition"
+            >
+              {activeSlide.cta}
+            </Link>
+            <Link
+              to="/contact"
+              className="border border-white/60 px-6 py-3 text-button text-white hover:border-white transition"
+            >
+              Start a Project
+            </Link>
           </div>
         </div>
       </div>
 
-      
-      {/* Hero Right Section - Image */}
-      <img
-        src={slides[currentIndex].image}
-        alt="hero"
-        className='w-full sm:w-[65%] h-full object-cover transition-all duration-700'
-      />
+      <div className="absolute bottom-6 right-6 flex items-center gap-2">
+        {slides.map((_, index) => (
+          <button
+            key={`hero-dot-${index}`}
+            type="button"
+            onClick={() => setCurrentIndex(index)}
+            className={`h-1.5 w-10 transition-all ${
+              index === currentIndex ? 'bg-white' : 'bg-white/30'
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
 
-    </div>
-  );
-};
-
-export default Hero;
+export default Hero

@@ -3,6 +3,7 @@ import { createContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { sampleProducts } from "../data/sampleProducts";
 
 
 
@@ -266,7 +267,7 @@ try{
 
 
 
-  const [products,setProducts]=useState([]);
+  const [products,setProducts]=useState(sampleProducts);
 
 
   const getProductsData=async()=>{
@@ -274,13 +275,19 @@ try{
         const response=await axios.get(backendURL+'/api/product/list');
      
         const data=response.data;
-        if(data.success){
+        if(data.success && Array.isArray(data.products) && data.products.length > 0){
           setProducts(data.products);
+        }else if(import.meta.env.DEV){
+          setProducts(sampleProducts);
         }else{
+          setProducts(data.products || []);
           toast.error(data.message);
         }
       }catch(err){
         console.log(err);
+        if(import.meta.env.DEV){
+          setProducts(sampleProducts);
+        }
         toast.error("Error in fetching products data");
       }
 
